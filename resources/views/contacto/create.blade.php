@@ -4,8 +4,9 @@
         <div class="col-md-8">
             <div class="card shadow-sm">
                 <div class="card-header bg-white">
-              <h3 class="mb-0">Enviar Mensaje de Contacto</h3>
-                </div>                <div class="card-body">
+                    <h3 class="mb-0">Nuevo Mensaje de Contacto</h3>
+                </div>
+                <div class="card-body">
                     @if ($errors->any())
                         <div class="alert alert-danger">
                             <ul class="mb-0">
@@ -17,22 +18,20 @@
                     @endif
                     <form method="POST" action="{{ route('contacto.store') }}">
                         @csrf
-
                         <div class="mb-3">
-                            <label for="nombre" class="form-label fw-bold">Nombre completo:</label>
-                            <input type="text" id="nombre" name="nombre" class="form-control" value="{{ old('nombre') }}" required>
+                            <label for="nombre" class="form-label fw-bold">Nombre:</label>
+                            <input type="text" id="nombre" name="nombre" class="form-control" value="{{ old('nombre') }}">
                         </div>
-
                         <div class="mb-3">
                             <label for="email" class="form-label fw-bold">Correo electrónico:</label>
-                            <input type="email" id="email" name="email" class="form-control" value="{{ old('email') }}" required>
+                            <input type="email" id="email" name="email" class="form-control" value="{{ old('email') }}">
                         </div>
                         <div class="mb-3">
                             <label for="mensaje" class="form-label fw-bold">Mensaje:</label>
-                            <textarea id="mensaje" name="mensaje" rows="4" class="form-control" required>{{ old('mensaje') }}</textarea>
+                            <textarea id="mensaje" name="mensaje" rows="4" class="form-control">{{ old('mensaje') }}</textarea>
                         </div>
                         <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                            <button type="submit" class="btn btn-primary">Enviar</button>
                             <a href="{{ route('contacto.index') }}" class="btn btn-outline-secondary">Cancelar</a>
                         </div>
                     </form>

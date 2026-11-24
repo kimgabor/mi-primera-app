@@ -1,20 +1,39 @@
 @extends('layouts.app')
-
-@section('title', 'Editar post | Mini blog')
-
 @section('content')
-    <h1 class="mb-3">Editar post</h1>
-    <form method="POST" action="/posts/{{ $post->id }}">
-        @csrf
-        @method('PUT')
-       <div>
-        <label for="title">Título:</label>
-        <input type="text" name="title" id="title" value="{{ $post->title }}">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h3 class="mb-0">Editar Post</h3>
+                </div>
+                <div class="card-body">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <form method="POST" action="{{ route('posts.update', $post->id) }}">
+                        @csrf
+                        @method('PUT')
+                        <div class="mb-3">
+                            <label for="title" class="form-label fw-bold">Título:</label>
+                            <input type="text" id="title" name="title" class="form-control" value="{{ old('title', $post->title) }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="body" class="form-label fw-bold">Contenido:</label>
+                            <textarea id="body" name="body" rows="5" class="form-control">{{ old('body', $post->body) }}</textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Actualizar</button>
+                            <a href="{{ route('posts.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-        <div>
-        <label for="body">Texto:</label>
-        <textarea name="body" id="body">{{ $post->body }}</textarea>
-        </div>
-        <button type="submit">Actualizar</button>
-    </form>
+    </div>
 @endsection
