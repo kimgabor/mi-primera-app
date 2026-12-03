@@ -5,6 +5,7 @@ use App\Http\Controllers\PostsController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\EtiquetaController;
 use App\Http\Controllers\ContactoController;
+
 Route::get('/', function () {
     return redirect()->route('posts.index');
 });
@@ -21,6 +22,8 @@ Route::get('/categorias/create', [CategoriaController::class, 'create'])->name('
 Route::post('/categorias', [CategoriaController::class, 'store'])->name('categorias.store');
 Route::get('/categorias/{id}', [CategoriaController::class, 'show'])->name('categorias.show');
 Route::get('/categorias/{id}/edit', [CategoriaController::class, 'edit'])->name('categorias.edit');
+
+
 Route::put('/categorias/{id}', [CategoriaController::class, 'update'])->name('categorias.update');
 Route::delete('/categorias/{id}', [CategoriaController::class, 'destroy'])->name('categorias.destroy');
 Route::get('/etiquetas', [EtiquetaController::class, 'index'])->name('etiquetas.index');

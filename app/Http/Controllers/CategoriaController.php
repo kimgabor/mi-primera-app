@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Categoria;
-use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class CategoriaController extends Controller
 {
@@ -34,9 +34,9 @@ class CategoriaController extends Controller
             ->with('success', 'Categoría creada correctamente.');
     }
 
-    public function show($id)
+    public function show($id): View
     {
-        $categoria = Categoria::findOrFail($id);
+        $categoria = Categoria::with('posts')->findOrFail($id);
         return view('categorias.show', compact('categoria'));
     }
 

@@ -1,4 +1,5 @@
 @extends('layouts.app')
+
 @section('content')
     <div class="row justify-content-center">
         <div class="col-md-8">
@@ -16,16 +17,32 @@
                             </ul>
                         </div>
                     @endif
+
                     <form method="POST" action="{{ route('posts.store') }}">
                         @csrf
+
+                        <div class="mb-3">
+                            <label for="categoria_id" class="form-label fw-bold">Categoría:</label>
+                            <select id="categoria_id" name="categoria_id" class="form-select">
+                                <option value="">Selecciona una categoría</option>
+                                @foreach ($categorias as $categoria)
+                                    <option value="{{ $categoria->id }}" {{ old('categoria_id') == $categoria->id ? 'selected' : '' }}>
+                                        {{ $categoria->nombre }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <div class="mb-3">
                             <label for="title" class="form-label fw-bold">Título:</label>
                             <input type="text" id="title" name="title" class="form-control" value="{{ old('title') }}">
                         </div>
+
                         <div class="mb-3">
                             <label for="body" class="form-label fw-bold">Contenido:</label>
                             <textarea id="body" name="body" rows="5" class="form-control">{{ old('body') }}</textarea>
                         </div>
+
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary">Publicar</button>
                             <a href="{{ route('posts.index') }}" class="btn btn-outline-secondary">Cancelar</a>

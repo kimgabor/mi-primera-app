@@ -15,14 +15,29 @@
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h4 class="card-title">{{ $post->title }}</h4>
+
+                        <div class="mb-2">
+                            @if($post->categoria)
+                                <a href="{{ route('categorias.show', $post->categoria) }}" class="badge bg-secondary text-decoration-none">
+                                    {{ $post->categoria->nombre }}
+                                </a>
+                            @else
+                                <span class="badge bg-light text-dark border">Sin categoría</span>
+                            @endif
+                        </div>
+
                         <p class="card-text text-secondary">{{ $post->body }}</p>
+
                         <div class="d-flex justify-content-between align-items-center mt-3">
                             <small class="text-muted">Publicado {{ $post->created_at->format('d/m/Y') }}</small>
-                            <a href="{{ route('posts.edit', $post->id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
-                            <form action="{{ route('posts.destroy', $post->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            <div>
+                                <a href="{{ route('posts.edit', $post->id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                                <form action="{{ route('posts.destroy', $post->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
