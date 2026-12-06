@@ -36,7 +36,7 @@ class CategoriaController extends Controller
 
     public function show($id): View
     {
-        $categoria = Categoria::with('posts')->findOrFail($id);
+        $categoria = Categoria::with(['posts', 'contactos'])->findOrFail($id);
         return view('categorias.show', compact('categoria'));
     }
 

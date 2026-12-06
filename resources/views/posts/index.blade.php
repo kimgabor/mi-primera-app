@@ -16,7 +16,7 @@
                     <div class="card-body">
                         <h4 class="card-title">{{ $post->title }}</h4>
 
-                        <div class="mb-2">
+                        <div class="mb-2 d-flex flex-wrap gap-1 align-items-center">
                             @if($post->categoria)
                                 <a href="{{ route('categorias.show', $post->categoria) }}" class="badge bg-secondary text-decoration-none">
                                     {{ $post->categoria->nombre }}
@@ -24,6 +24,12 @@
                             @else
                                 <span class="badge bg-light text-dark border">Sin categoría</span>
                             @endif
+
+                            @foreach ($post->etiquetas as $etiqueta)
+                                <span class="badge" style="background-color: {{ $etiqueta->color ?? '#0d6efd' }};">
+                                    #{{ $etiqueta->nombre }}
+                                </span>
+                            @endforeach
                         </div>
 
                         <p class="card-text text-secondary">{{ $post->body }}</p>

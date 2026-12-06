@@ -1,54 +1,72 @@
 <?php
+
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;
+
+use App\Models\Categoria;
 use App\Models\Contacto;
-use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
 class ContactoController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        $mensajes = Contacto::latest()->get();
-        return view('contacto.index', ['mensajes' => $mensajes]);
+        $contactos = Contacto::with('categoria')->latest()->get();
+        return view('contacto.index', compact('contactos'));
     }
-    public function create()
+
+    public function create(): View
     {
-        return view('contacto.create');
+        $categorias = Categoria::all();
+        return view('contacto.create', compact('categorias'));
     }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'nombre' => 'required|string|min:3|max:100',
             'email' => 'required|email|max:150',
-            'mensaje' => 'required|string|min:10|max:1000',
+            'mensaje' => 'required|string|min:5|max:2000',
+            'categoria_id' => 'required|exists:categorias,id',
         ]);
+
         Contacto::create($validated);
+
         return redirect()
             ->route('contacto.index')
-            ->with('success', 'Mensaje de contacto enviado correctamente.');
+            ->with('success', 'Mensaje enviado correctamente.');
     }
+
     public function edit($id): View
     {
-        $mensaje = Contacto::findOrFail($id);
-        return view('contacto.edit', ['mensaje' => $mensaje]);
+        $contacto = Contacto::findOrFail($id);
+        $categorias = Categoria::all();
+        return view('contacto.edit', compact('contacto', 'categorias'));
     }
+
     public function update(Request $request, $id): RedirectResponse
     {
         $validated = $request->validate([
             'nombre' => 'required|string|min:3|max:100',
             'email' => 'required|email|max:150',
-            'mensaje' => 'required|string|min:10|max:1000',
+            'mensaje' => 'required|string|min:5|max:2000',
+            'categoria_id' => 'required|exists:categorias,id',
         ]);
-        $mensaje = Contacto::findOrFail($id);
-        $mensaje->update($validated);
+
+        $contacto = Contacto::findOrFail($id);
+        $contacto->update($validated);
+
         return redirect()
             ->route('contacto.index')
             ->with('success', 'Mensaje actualizado correctamente.');
     }
+
     public function destroy($id): RedirectResponse
     {
-        $mensaje = Contacto::findOrFail($id);
-        $mensaje->delete();
+        $contacto = Contacto::findOrFail($id);
+        $contacto->delete();
+
         return redirect()
             ->route('contacto.index')
             ->with('success', 'Mensaje eliminado correctamente.');

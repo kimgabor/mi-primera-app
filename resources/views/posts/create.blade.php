@@ -43,6 +43,23 @@
                             <textarea id="body" name="body" rows="5" class="form-control">{{ old('body') }}</textarea>
                         </div>
 
+                        <div class="mb-3">
+                            <label class="form-label fw-bold d-block">Etiquetas:</label>
+                            <div class="d-flex flex-wrap gap-3">
+                                @forelse ($etiquetas as $etiqueta)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="etiquetas[]" value="{{ $etiqueta->id }}" id="etiqueta_{{ $etiqueta->id }}"
+                                            {{ in_array($etiqueta->id, old('etiquetas', [])) ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="etiqueta_{{ $etiqueta->id }}">
+                                            {{ $etiqueta->nombre }}
+                                        </label>
+                                    </div>
+                                @empty
+                                    <small class="text-muted">No hay etiquetas registradas aún.</small>
+                                @endforelse
+                            </div>
+                        </div>
+
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary">Publicar</button>
                             <a href="{{ route('posts.index') }}" class="btn btn-outline-secondary">Cancelar</a>
